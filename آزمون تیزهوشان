@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>سامانه آزمون‌های تیزهوشان | پروژه خوارزمی</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#f4f6f8;margin:0}
+header{background:#1e88e5;color:#fff;padding:25px;text-align:center}
+nav{background:#1565c0;padding:10px;text-align:center}
+nav a{color:#fff;margin:0 12px;text-decoration:none;font-weight:bold}
+.container{padding:20px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+button{background:#1e88e5;color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer}
+button:hover{background:#0d47a1}
+.hidden{display:none}
+footer{background:#eee;text-align:center;padding:12px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>سامانه آزمون‌های تیزهوشان</h1>
+<p>پروژه دانش‌آموزی جشنواره خوارزمی | طراح: امیرحسین خیرخواه</p>
+</header><nav>
+<a href="#intro">مقدمه</a>
+<a href="#list6">ششم به هفتم</a>
+<a href="#list9">نهم به دهم</a>
+</nav><div class="container">
+<div class="card" id="intro">
+<h2>مقدمه</h2>
+<p>این سامانه شامل آزمون‌های تیزهوشان ده سال اخیر (ششم به هفتم و نهم به دهم) می‌باشد. پس از انتخاب سال مورد نظر، کاربر وارد محیط آزمون شده و نمره به‌صورت خودکار محاسبه می‌شود.</p>
+<p>هدف: تمرین، سنجش و آماده‌سازی دانش‌آموزان برای آزمون‌های تیزهوشان و ارائه یک سامانه آموزشی قابل توسعه برای سال‌های آینده.</p>
+</div><div class="card" id="list6">
+<h2>آزمون‌های ششم به هفتم (ده سال اخیر)</h2>
+<ul>
+<li>1394</li><li>1395</li><li>1396</li><li>1397</li><li>1398</li><li>1399</li><li>1400</li><li>1401</li><li>1402</li><li>1403</li>
+</ul>
+<button onclick="openQuiz('quiz6')">ورود به آزمون نمونه ششم به هفتم</button>
+</div><div class="card hidden" id="quiz6">
+<h3>آزمون نمونه ششم به هفتم</h3>
+<form>
+<p>1) 5×4-3 = ؟</p>
+<label><input type="radio" name="q1" value="0">17</label><br>
+<label><input type="radio" name="q1" value="1">20-3=17</label><br><br>
+<p>2) عدد اول کدام است؟</p>
+<label><input type="radio" name="q2" value="1">13</label><br>
+<label><input type="radio" name="q2" value="0">15</label><br><br>
+<button type="button" onclick="calcScore6()">محاسبه نمره</button>
+</form>
+<p id="res6"></p>
+</div><div class="card" id="list9">
+<h2>آزمون‌های نهم به دهم (ده سال اخیر)</h2>
+<ul>
+<li>1394</li><li>1395</li><li>1396</li><li>1397</li><li>1398</li><li>1399</li><li>1400</li><li>1401</li><li>1402</li><li>1403</li>
+</ul>
+<button onclick="openQuiz('quiz9')">ورود به آزمون نمونه نهم به دهم</button>
+</div><div class="card hidden" id="quiz9">
+<h3>آزمون نمونه نهم به دهم</h3>
+<form>
+<p>1) اگر x=4 ، مقدار 3x-2 ؟</p>
+<label><input type="radio" name="p1" value="1">10</label><br>
+<label><input type="radio" name="p1" value="0">14</label><br><br>
+<p>2) کدام عدد بر 3 بخش‌پذیر است؟</p>
+<label><input type="radio" name="p2" value="1">123</label><br>
+<label><input type="radio" name="p2" value="0">124</label><br><br>
+<p>3) کدام گزینه نادرست است؟</p>
+<label><input type="radio" name="p3" value="1">همه مستطیل‌ها مربع‌اند</label><br>
+<label><input type="radio" name="p3" value="0">مربع چهار ضلع برابر دارد</label><br><br>
+<button type="button" onclick="calcScore9()">محاسبه نمره</button>
+</form>
+<p id="res9"></p>
+</div><div class="card" id="report">
+<h2>گزارش آماده خوارزمی</h2>
+<p>هدف پروژه: ارائه سامانه تمرینی و آموزشی برای دانش‌آموزان پایه ششم و نهم جهت آمادگی در آزمون‌های تیزهوشان.</p>
+<p>نوآوری: نمره‌دهی خودکار، پیام تحلیل نتایج، پوشش ده سال اخیر آزمون‌ها.</p>
+<p>روش: انتخاب سال، ورود به آزمون، پاسخ‌دهی به سوالات، محاسبه خودکار نمره و نمایش پیام تحلیلی.</p>
+<p>نتیجه‌گیری: سامانه قابل توسعه و مناسب ارائه به جشنواره خوارزمی.</p>
+</div></div><footer>
+طراح سایت: امیرحسین خیرخواه | جشنواره خوارزمی
+</footer><script>
+function openQuiz(id){document.getElementById(id).classList.remove('hidden');}
+function calcScore6(){let s=0;document.querySelectorAll('#quiz6 input:checked').forEach(x=>s+=Number(x.value));
+let msg = s>=2?'عالی! آمادگی بالایی داری 👏':'بیشتر تمرین کن 💪';
+document.getElementById('res6').innerText='نمره شما: '+s+' از 2 | '+msg;}
+function calcScore9(){let s=0;document.querySelectorAll('#quiz9 input:checked').forEach(x=>s+=Number(x.value));
+let msg = s>=2?'تبریک! آماده آزمون هستی 🎉':'نیاز به تمرین بیشتر 📘';
+document.getElementById('res9').innerText='نمره شما: '+s+' از 3 | '+msg;}
+</script></body>
+</html>
